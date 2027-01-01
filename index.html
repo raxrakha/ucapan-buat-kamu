@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ada sesuatu untukmu</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora&family=Caveat+Brush&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#da7190;--green:#69792f;--leaf:#99ad52;--dark:#2f3a17;--cream:#fff0d6;--rose:#f7a9c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pink);color:#fffaf6;font:1.25rem/1.9 Gaegu,cursive;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Lora,serif;font-weight:400;margin:0;line-height:1.2;text-shadow:1px 2px 4px #0003}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);letter-spacing:.03em}
+h2{font-size:clamp(1.8rem,6vw,3rem)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+[hidden]{display:none!important}
+
+/* Halaman amplop */
+#start{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+#start.done{min-height:0;padding:50px 20px}
+#start.done .hint{display:none}
+.script{font:clamp(2rem,6vw,3rem) 'Caveat Brush',cursive;transform:rotate(-4deg)}
+#env{width:min(85vw,440px);padding:0;margin-top:20px;transform:rotate(-5deg);transition:.6s;animation:float 3s ease-in-out infinite}
+#env.open{transform:rotate(-2deg) scale(.85);animation:none;cursor:default}
+#env svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 14px 14px #0004)}
+.hint{margin-left:180px;line-height:1.3;font-weight:700}
+@keyframes float{50%{translate:0 -10px}}
+
+/* Lumeran kue */
+.cake,.goo{position:relative;z-index:1}
+.cake{height:170px;background:linear-gradient(var(--pink) 45px,var(--green) 45px)}
+.goo{height:130px;background:var(--pink)}
+.band{position:absolute;left:0;right:0;z-index:2}
+.cake .band{top:22px;height:46px;background:var(--cream);border-radius:20px 20px 0 0;box-shadow:inset 0 8px #fff8}
+.goo .band{top:0;height:24px;background:var(--leaf)}
+.drip{position:absolute;z-index:1;border-radius:0 0 30px 30px;height:0;transition:height 1.6s cubic-bezier(.3,1.4,.5,1)}
+.cake .drip{top:64px;background:var(--cream)}
+.goo .drip{top:20px;background:var(--leaf)}
+.drip:after{content:"";position:absolute;left:25%;bottom:10px;width:4px;height:55%;border-radius:4px;background:#fff9}
+.drop{position:absolute;width:12px;height:16px;border-radius:50%/60% 60% 40% 40%;opacity:0;animation:fall 2.5s ease-in infinite}
+@keyframes fall{20%{opacity:1}90%{opacity:0;translate:0 70px}}
+.sprinkle{position:absolute;z-index:3;width:14px;height:5px;border-radius:5px}
+.cherry{position:absolute;z-index:4;top:-8px;font-size:2.2rem;animation:float 2s ease-in-out infinite}
+
+/* Logo & surat */
+#letter{background:var(--green);padding:20px 20px 70px}
+.head{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:30px;margin-bottom:40px}
+.head h1{font:700 clamp(3rem,11vw,5.5rem)/1.2 Gaegu,cursive;letter-spacing:.12em}
+.party{position:relative;width:270px;height:240px}
+.face{position:absolute;left:80px;top:105px;width:110px;height:125px;border-radius:45% 45% 50% 50%;border:5px solid #fff;background:var(--cream);font-size:60px;line-height:115px;overflow:hidden}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hat{position:absolute;left:75px;top:0;width:120px;z-index:2}
+.balloon{position:absolute;width:56px;animation:float 3s ease-in-out infinite}
+.text{max-width:620px;margin:auto;text-align:left}
+.text .sign{text-align:right;margin:0}
+.text .love{margin-top:40px;font:2.2rem 'Caveat Brush',cursive}
+.w{display:inline-block;opacity:0}
+.go .w{animation:pop .5s forwards}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+
+/* Botol */
+#notes{padding:20px 20px 120px}
+.bottle{width:min(75vw,270px);margin:35px auto 30px}
+.cap{width:34%;height:30px;margin:auto;background:var(--green);border-radius:8px;box-shadow:inset 0 -5px #0002;position:relative;z-index:1}
+.neck{width:36%;height:46px;margin:-2px auto -3px;background:#fff3;border:solid #ffc9da;border-width:0 3px}
+#jar{position:relative;height:440px;border:3px solid #ffc9da;border-radius:105px 105px 34px 34px;background:#ffffff40;overflow:hidden;box-shadow:0 12px 24px #0002}
+#jar:before{content:"";position:absolute;left:20px;top:55px;width:16px;height:210px;border-radius:16px;background:#fff6}
+.dice{position:absolute;left:0;top:0;width:50px;height:50px;padding:9px;border-radius:13px;background:#fffaf6;box-shadow:inset -4px -5px #0001,2px 5px 6px #0003;touch-action:manipulation}
+.dice svg,#pic svg{display:block;width:100%;height:100%}
+.g{background:var(--green)}.p{background:#fbd3df}
+.btn{background:var(--green);border-radius:30px;padding:6px 30px;box-shadow:0 5px 0 var(--dark)}
+.btn:active{translate:0 4px;box-shadow:0 1px 0 var(--dark)}
+#note{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:20px;z-index:9}
+#card{background:#fffaf6;color:var(--dark);border-radius:20px;padding:24px;width:min(100%,340px)}
+#card h2{text-shadow:none}
+#pic{width:110px;height:110px;margin:auto}
+#card .btn{color:#fff}
+
+/* Pemutar musik */
+#player{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:12px;background:var(--dark);border-radius:50px;padding:8px;line-height:1.1;text-align:left;font-size:1rem;box-shadow:0 6px 14px #0004}
+.disc{width:44px;height:44px;border-radius:50%;background:radial-gradient(var(--rose) 5px,#111 6px)}
+#music{width:42px;height:42px;border-radius:50%;background:var(--rose);color:var(--dark)}
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>i have something</h1>
+  <div class="script">for you.</div>
+  <button id="env" aria-label="Buka amplop">
+    <svg viewBox="0 0 300 190">
+      <path fill="#7f9137" d="M0 0H300V190H0Z"/>
+      <path fill="#65752b" d="M0 190L150 85L300 190Z"/>
+      <path fill="#8fa042" stroke="#4d5a1f" d="M0 0H300L150 105Z"/>
+      <path fill="none" stroke="#4d5a1f" d="M0 190L125 88M300 190L175 88"/>
+      <path fill="none" stroke="#dce8a8" stroke-width="2" d="M150 100Q150 70 138 45M147 75L118 62M145 63L170 45"/>
+      <g fill="#fff6c4"><circle cx="118" cy="60" r="5"/><circle cx="126" cy="54" r="4"/><circle cx="135" cy="43" r="6"/><circle cx="147" cy="40" r="5"/><circle cx="166" cy="45" r="5"/><circle cx="176" cy="40" r="4"/></g>
+      <circle cx="150" cy="105" r="28" fill="#e585a2" stroke="#b85273" stroke-width="3"/>
+      <text x="150" y="115" text-anchor="middle" font-size="30" fill="#ffd9e6">♥</text>
+    </svg>
+  </button>
+  <div class="hint">↖ tap the envelope<br>to open</div>
+</main>
+
+<div id="content" hidden>
+  <div class="cake" aria-hidden="true"><div class="band"></div></div>
+  <section id="letter">
+    <div class="head">
+      <div class="party" aria-hidden="true">
+        <div class="face">🎂<img src="tessa.jpeg" alt="" onerror="this.remove()"></div>
+        <svg class="hat" viewBox="0 0 120 135">
+          <path fill="#7291c9" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M60 18L112 118Q60 138 8 118Z"/>
+          <g fill="#ffe36e"><circle cx="58" cy="45" r="5"/><circle cx="46" cy="72" r="7"/><circle cx="74" cy="66" r="5"/><circle cx="72" cy="95" r="8"/><circle cx="35" cy="106" r="7"/><circle cx="95" cy="110" r="5"/></g>
+          <path stroke="#ffe36e" stroke-width="7" stroke-linecap="round" d="M60 4V32M46 18H74M50 8L70 28M70 8L50 28"/>
+        </svg>
+      </div>
+      <h1>HAPPY<br>BIRTHDAY</h1>
+    </div>
+    <div class="text">
+      <p>Dear you,</p>
+      <p>Happy birthday! Hari ini aku mau bilang terima kasih karena kamu udah lahir ke dunia ini. Seriously, dunia jadi tempat yang lebih seru dan lebih hangat karena ada kamu. Semoga di umur yang baru ini, kamu selalu sehat, bahagia, dan dikelilingi orang-orang yang tulus sayang sama kamu. May every day feel a little lighter than the last one.</p>
+      <p>Aku harap semua hal yang kamu usahain pelan-pelan jadi nyata. Kalau lagi capek, it's okay to rest. Kamu nggak harus kuat setiap saat, dan kamu udah melakukan yang terbaik.</p>
+      <p>Semoga tahun ini penuh dengan hal-hal kecil yang bikin kamu senyum: kopi enak, lagu favorit, dan kabar baik yang datang tanpa diduga. You deserve all of it, and more.</p>
+      <p>Aku tau nggak semua hari itu gampang. Ada hari yang rasanya berat banget, ada hari yang bikin kamu ragu sama diri sendiri. Tapi look at how far you've come. Kamu udah ngelewatin banyak hal, dan kamu masih di sini, masih berusaha, masih baik hati. That's something to be proud of. Di umur yang baru ini, semoga kamu lebih berani buat mulai hal-hal yang kamu pengenin, lebih sayang sama diri sendiri, dan lebih sering bilang "aku pantas bahagia" tanpa merasa bersalah. Semoga rezekimu lancar, langkahmu dimudahkan, dan hatimu selalu tenang. Dan kalau suatu hari kamu merasa sendirian, inget aja: ada yang diam-diam doain kamu, ada yang selalu seneng lihat kamu bahagia. So keep going, okay? ♥</p>
+      <p>Thank you for being you. Jangan pernah berubah jadi orang lain buat siapa pun, ya.</p>
+      <p class="sign love">with love</p>
+      <p class="sign">someone who's glad you exist</p>
+    </div>
+  </section>
+  <div class="goo" aria-hidden="true"><div class="band"></div></div>
+  <section id="notes">
+    <h2>Little notes, just for you</h2>
+    <div>give it a little shake, or tap them one by one.</div>
+    <div class="bottle">
+      <div class="cap"></div>
+      <div class="neck"></div>
+      <div id="jar"></div>
+    </div>
+    <button class="btn" id="shake">Shake it!</button>
+  </section>
+</div>
+
+<div id="player" hidden>
+  <div class="disc"></div>
+  <div>Hannah Montana<br><small>rex orange county</small></div>
+  <button id="music" aria-label="Putar atau jeda">❚❚</button>
+</div>
+<div id="note" hidden role="dialog" aria-modal="true"><div id="card"><div id="pic"></div><h2 id="ttl"></h2><p id="txt"></p><button class="btn" id="close">Tutup</button></div></div>
+<audio id="song" src="rex-orange-county-hannah-montana-lyrics-ft-simon-axel-hessman_rbNjJleV.mp3" loop></audio>
+
+<script>
+const $=id=>document.getElementById(id);
+const acak=(a,b)=>a+Math.random()*(b-a);
+function buat(induk,kelas,gaya,isi=''){
+  const e=document.createElement('i');
+  e.className=kelas;e.style.cssText=gaya;e.textContent=isi;induk.append(e);return e;
+}
+
+// Balon piksel
+function balon(warna,gaya){
+  const ada=(x,y)=>((x-5.5)/6)**2+((y-6.5)/7)**2<=1;
+  let r='';
+  const px=(x,y,c)=>r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+  for(let y=0;y<14;y++)for(let x=0;x<12;x++)if(ada(x,y)){
+    const tepi=!(ada(x-1,y)&&ada(x+1,y)&&ada(x,y-1)&&ada(x,y+1));
+    px(x,y,tepi?'#2b1408':(x==3&&y>2&&y<6)||(x==4&&y==2)?'#fff':warna);
+  }
+  [4,5,6,7].forEach(x=>px(x,14,warna));
+  [5,6,6,5,4,4,5,6,6,5].forEach((x,i)=>px(x,15+i,'#7a2d12'));
+  document.querySelector('.party').insertAdjacentHTML('beforeend',
+    `<svg class="balloon" style="${gaya}" viewBox="0 0 12 25" shape-rendering="crispEdges">${r}</svg>`);
+}
+balon('#f5841f','left:0;top:90px');
+balon('#ffd45e','left:35px;top:20px;animation-delay:-1s');
+balon('#f5841f','right:25px;top:30px;animation-delay:-2s');
+balon('#f99bb4','right:0;top:105px;animation-delay:-.5s');
+
+// Lumeran kue
+const cake=document.querySelector('.cake'),goo=document.querySelector('.goo');
+for(const [el,warna] of [[cake,'#fff0d6'],[goo,'#99ad52']]){
+  for(let x=1;x<100;x+=100/Math.max(8,innerWidth/55)){
+    const t=acak(30,90),w=acak(18,32);
+    buat(el,'drip',`left:${x}%;width:${w}px;transition-delay:${acak(0,1)}s`).dataset.t=t;
+    if(Math.random()<.4)buat(el,'drop',`left:calc(${x}% + 6px);top:${t+55}px;background:${warna};animation-delay:${acak(0,3)}s`);
+  }
+}
+for(let i=0;i<40;i++)buat(cake,'sprinkle',`left:${acak(1,97)}%;top:${acak(28,58)}px;rotate:${acak(0,180)}deg;background:${['#da7190','#69792f','#f5841f','#7291c9'][i%4]}`);
+[8,28,50,72,90].forEach((x,i)=>buat(cake,'cherry',`left:${x}%;animation-delay:-${i/3}s`,i%2?'🍒':'🍓'));
+
+const lihat=new IntersectionObserver(daftar=>daftar.forEach(d=>{
+  if(!d.isIntersecting)return;
+  d.target.querySelectorAll('.drip').forEach(e=>e.style.height=e.dataset.t+'px');
+  d.target.classList.add('go');
+  lihat.unobserve(d.target);
+}),{threshold:.05});
+
+// Ucapan muncul kata demi kata
+let n=0;
+document.querySelectorAll('.text p').forEach(p=>{
+  const kata=p.textContent.split(' ');p.textContent='';
+  kata.forEach(k=>{
+    const s=document.createElement('span');
+    s.className='w';s.textContent=k;s.style.animationDelay=(n++*.08)+'s';
+    p.append(s,' ');
+  });
+});
+
+// Gambar dadu
+const ikon=isi=>`<svg viewBox="0 0 24 24" stroke="#5b2a3a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="#e07c9a">${isi}</svg>`;
+const notes=[
+['','Disayang','Semoga kamu dikelilingi orang-orang yang tulus.','<path d="M12 21C-6 9 6-2 12 7C18-2 30 9 12 21Z"/>'],
+['','Sukses','Semoga langkahmu dimudahkan dan usahamu berbuah manis.','<path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/>'],
+['g','Bahagia','Semoga selalu ada alasan untuk tersenyum.','<path fill="none" stroke="#fff0d6" stroke-width="2.5" d="M3 18a9 9 0 0 1 18 0M8 18a4 4 0 0 1 8 0"/>'],
+['p','Kabar baik','Semoga kabar baik datang tanpa kamu duga.','<path d="M3 6h18v13H3z"/><path fill="none" d="M3 6l9 7 9-7"/>'],
+['g','Rezeki','Semoga rezekimu lancar dan berkah.','<g fill="#fbd3df"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="16" r="4"/><circle cx="16" cy="16" r="4"/></g>'],
+['g','Tenang','Semoga hatimu selalu tenang, seperti minum kopi di pagi hari.','<path fill="#fff0d6" d="M4 10h13v5a6 6 0 0 1-13 0z"/><path fill="none" stroke="#fff0d6" d="M17 11c6 0 4 7-1 5M8 3v3M13 3v3"/>'],
+['','Hadiah','Semoga tahun ini penuh kejutan manis.','<path d="M4 10h16v11H4zM3 7h18v3H3z"/><path fill="none" d="M12 7v14M12 7C4 5 8-1 12 7c4-8 8-2 0 0"/>'],
+['p','Lagu favorit','Semoga harimu selalu punya lagu yang enak.','<path fill="none" d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>'],
+['','Sehat','Semoga badanmu kuat dan pikiranmu segar.','<circle fill="#ffd45e" cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M19 5l-1 1M6 18l-1 1"/>']];
+
+// Dadu jatuh dan menumpuk di botol
+const jar=$('jar'),S=50;
+const dadu=notes.map(([warna,judul,isi,gambar],i)=>{
+  const el=document.createElement('button');
+  el.className='dice '+warna;el.innerHTML=ikon(gambar);el.setAttribute('aria-label','Catatan '+judul);
+  el.onclick=()=>{$('pic').innerHTML=ikon(gambar);$('ttl').textContent=judul;$('txt').textContent=isi;$('note').hidden=false};
+  jar.append(el);
+  return {el,x:20+(i%3)*65,y:150+Math.floor(i/3)*60,vx:acak(-2,2),vy:0,r:acak(-30,30),vr:0};
+});
+function gerak(){
+  const W=jar.clientWidth,H=jar.clientHeight;
+  if(W){
+    for(const d of dadu){
+      d.vy+=.5;d.vx*=.98;d.x+=d.vx;d.y+=d.vy;d.r+=d.vr;d.vr*=.93;
+      if(d.x<4||d.x>W-S-4){d.x=Math.max(4,Math.min(d.x,W-S-4));d.vx*=-.6}
+      if(d.y>H-S-6){d.y=H-S-6;d.vy*=-.35;d.vx*=.85;if(Math.abs(d.vy)<1)d.vy=0}
+      if(d.y<50){d.y=50;d.vy=Math.abs(d.vy)*.5}
+    }
+    for(let k=0;k<3;k++)dadu.forEach((a,i)=>dadu.slice(i+1).forEach(b=>{
+      const dx=b.x-a.x,dy=b.y-a.y,j=Math.hypot(dx,dy)||1;
+      if(j>=S)return;
+      const geser=(S-j)/2,nx=dx/j,ny=dy/j;
+      a.x-=nx*geser;a.y-=ny*geser;b.x+=nx*geser;b.y+=ny*geser;
+      const v=((b.vx-a.vx)*nx+(b.vy-a.vy)*ny)*.5;
+      if(v<0){a.vx+=v*nx;a.vy+=v*ny;b.vx-=v*nx;b.vy-=v*ny}
+    }));
+    for(const d of dadu){
+      d.x=Math.max(4,Math.min(d.x,W-S-4));d.y=Math.min(d.y,H-S-6);
+      d.el.style.transform=`translate(${d.x}px,${d.y}px) rotate(${d.r}deg)`;
+    }
+  }
+  requestAnimationFrame(gerak);
+}
+gerak();
+$('close').onclick=()=>$('note').hidden=true;
+
+// Kocok: dadu terpental, lalu satu catatan terbuka
+let busy=false;
+function kocok(){
+  if(busy||!$('note').hidden||$('content').hidden)return;
+  busy=true;
+  dadu.forEach(d=>{d.vx=acak(-9,9);d.vy=acak(-18,-9);d.vr=acak(-25,25)});
+  jar.parentElement.animate({rotate:['0deg','-7deg','7deg','-5deg','5deg','0deg']},600);
+  setTimeout(()=>{dadu[Math.floor(Math.random()*dadu.length)].el.click();busy=false},1600);
+}
+$('shake').onclick=kocok;
+let last=0;
+addEventListener('devicemotion',e=>{
+  const a=e.acceleration;
+  if(!a||Date.now()-last<2500)return;
+  if(Math.hypot(a.x||0,a.y||0,a.z||0)>15){
+    last=Date.now();
+    const r=jar.getBoundingClientRect();
+    if(r.top<innerHeight&&r.bottom>0)kocok();
+  }
+});
+
+// Musik
+const song=$('song');
+song.onplay=()=>$('music').textContent='❚❚';
+song.onpause=()=>$('music').textContent='▶';
+$('music').onclick=()=>song.paused?song.play():song.pause();
+
+// Buka amplop
+$('env').onclick=()=>{
+  if($('env').classList.contains('open'))return;
+  $('env').classList.add('open');
+  $('start').classList.add('done');
+  $('content').hidden=false;
+  $('player').hidden=false;
+  song.play().catch(()=>$('music').textContent='▶');
+  if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)
+    DeviceMotionEvent.requestPermission().catch(()=>{});
+  [cake,$('letter'),goo].forEach(e=>lihat.observe(e));
+  setTimeout(()=>cake.scrollIntoView({behavior:'smooth'}),700);
+};
+</script>
+</body>
+</html>
